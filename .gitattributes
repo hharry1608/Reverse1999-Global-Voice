@@ -1,0 +1,5 @@
+*.json -text
+*.mp3 binary
+*.bnk binary
+*.png binary
+*.moc3 binary
