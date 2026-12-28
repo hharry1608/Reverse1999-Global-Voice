@@ -1,0 +1,21 @@
+name: Verify and import Voice 3.9.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+concurrency: import-3-9-0
+jobs:
+  import:
+    if: github.repository == 'hharry1608/Reverse1999-Global-Voice' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Fetch pinned archive importer
+        run: curl -fsSL --proto '=https' --retry 5 --retry-all-errors -o import_release.py https://raw.githubusercontent.com/hharry1608/Reverse1999-Global-Archive/3dd99d9c5119c0e29fe0698f5cde7e1889d978c7/tools/import_release.py
+      - name: Verify ZIPs, import files and compare published tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u import_release.py
